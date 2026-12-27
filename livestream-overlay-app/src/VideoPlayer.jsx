@@ -41,8 +41,8 @@ const VideoPlayer = ({ url }) => {
       width: 150,
       height: 150,
     };
-    createOverlay(newOverlay).then(() => {
-      setOverlays([...overlays, newOverlay]);
+    createOverlay(newOverlay).then((res) => {
+      setOverlays([...overlays, { ...newOverlay, _id: res.data._id }]);
     });
   };
 
